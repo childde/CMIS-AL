@@ -16,9 +16,9 @@
   "paper_protocol_alignment": "PENDING historical artifacts audit",
   "files_sha256": {
     ".gitignore": "ae209dd51961da524cea343842e680c80b2ab8fd04fa3e2e763dc1ef3e10a489",
-    "README.md": "628d53b5e56d84dd6920e30bd3e8e10b42ce3615149ff08a4f876f2092b28ba1",
+    "README.md": "2e0655d011336dcb29a1d7c9fba23ee97aff928e3458c6d0e379704a8adfcac5",
     "Figure/CMIS-AL.png": "8fcd9c4314d4f253fdae779edca9558e15319c35462a9b210223a370b9e01947",
-    "USAGE.md": "175f78a03d5476ebeb68d94912132f2d2078205c1ed499687f73baf2d8fefb01",
+    "USAGE.md": "120af1704e7653032b24a2c13b371f4f2f86cafdf5b0eeb37f7267e40c578959",
     "Figure/Augsburg.png": "54c8ce7807643fcb1ed326b62fe557732704cb7fe5568877364789cfb1b3d66f",
     "PROTOCOL.md": "1c95d33cb830dbe3dc5b871318d004d083430d515e8bd82e7d8a8016e99ecc13",
     "requirements.txt": "51a9667880d666ce11627a067281f27e87de44572550353c0e9727603d9087bc",

@@ -19,70 +19,73 @@ PyTorch implementation of CMIS-AL for active learning with paired HSI and SAR im
 
 ## 📖 Overview
 
-Which pixels should an annotator label next when hyperspectral imagery (HSI) and synthetic aperture radar (SAR) give different predictions? CMIS-AL uses this disagreement alongside uncertainty and spatial structure to select paired patches for land-cover classification.
+When a hyperspectral image (HSI) and a synthetic aperture radar (SAR) image suggest different land-cover classes for the same pixel, is that pixel worth labeling? CMIS-AL uses the difference between their class probabilities as one cue. It also considers uncertainty in the fused prediction, local spatial transitions and the other candidates competing for the same annotation budget.
 
-- **SGFF** learns joint representations from paired patches and supplies the predictions used for acquisition.
-- **CMIS** scores individual candidates and then selects a batch under class and spatial constraints.
+The framework has three blocks. A **SAR-guided feature fusion (SGFF)** backbone learns from co-registered patches. **Cross-modal informativeness sampling (CMIS)** uses the next two blocks to score candidates and construct a query batch.
 
 <div align="center">
-<a href="Figure/CMIS-AL.png"><img src="Figure/CMIS-AL.png" width="100%" alt="SGFF evidence learning and the two CMIS stages"></a>
+<a href="Figure/CMIS-AL.png"><img src="Figure/CMIS-AL.png" width="100%" alt="Paired patches pass through SGFF, evidence scoring and constrained batch construction before annotation."></a>
 <br>
-<sub><b>Figure 1.</b> SGFF evidence learning and the two CMIS stages. Newly annotated samples enter the labeled set for the next round.</sub>
+<sub><b>Figure 1.</b> Block 1 learns multimodal evidence. Blocks 2 and 3 implement CMIS Stages 1 and 2. Newly annotated samples enter the next training round.</sub>
 </div>
 
 ---
 
 ## ✨ Highlights
 
-- Compare HSI-only and SAR-only predictions from the same SGFF network.
-- Track every acquired pixel through saved coordinates and cumulative labeled sets.
-- Compare CMIS, entropy sampling and random sampling with matched seeds.
+- **Cross-modal evidence for active learning.** The model compares HSI-only and SAR-only decisions in a shared class-probability space. This lets the acquisition policy distinguish disagreement between sensors from uncertainty in the fused prediction.
+- **Two-stage sampling.** CMIS scores each pixel using three evidence cues, then considers class representation and spatial redundancy when choosing which pixels to label together.
+- **A compact fusion backbone.** A single SGFF model provides the fused prediction and both modality-masked predictions. The extra passes run during sample selection, leaving the classification path unchanged.
 
 ---
 
 ## 🧠 Method
 
-### 1. Cross-modal evidence scoring
+### 1. SGFF evidence learning backbone
 
-Compute $I_i = U_i + \alpha C_i + \beta R_i$ from predictive uncertainty, disagreement between modality-masked posteriors and spatial structure. Default weights are (0.20, 0.05) for Augsburg and (0.30, 0.00) for Berlin.
+The [SGFF encoders](model.py) process paired HSI and SAR patches. SAR features guide the spatial and channel responses of the HSI branch. Pooled HSI features in turn weight the SAR channels. The network concatenates the refined features and predicts the land-cover class through a fused head.
 
-### 2. Constrained batch construction
+Two auxiliary heads supervise the branches during training. For acquisition, CMIS reads the **same fused head** three times, first with both inputs, then with the SAR input zeroed and finally with the HSI input zeroed (Section III-A, Eq. 5).
 
-Class-aware reweighting adjusts priority. A separate quota constraint and spatial suppression guide selection, with a ranked fallback to fill the batch. These operations leave $I_i$ unchanged.
+### 2. Cross-modal informativeness modeling · CMIS Stage 1
+
+For each unlabeled pixel $i$, [evidence scoring](cmis_al.py) combines three cues (Section III-C, Eq. 16).
+
+$$
+I_i = U_i + \alpha C_i + \beta R_i
+$$
+
+- $U_i$ measures uncertainty using the Shannon entropy of the fused prediction.
+- $C_i$ measures cross-modal disagreement using the Jensen–Shannon divergence between the HSI-only and SAR-only class distributions.
+- $R_i$ combines normalized gradient magnitudes from the two channel-averaged images. It highlights local transitions, which can also occur within a single class.
+
+### 3. Annotation allocation and query selection · CMIS Stage 2
+
+[Batch construction](cmis_al.py) uses the fused prediction to assign a provisional class to each candidate (Section III-D, Eqs. 25–28).
+
+1. **Class-aware reweighting** uses the current labeled class counts to turn $I_i$ into a selection priority $S_i = I_i w_{\hat{y}_i}$.
+2. **A separate quota constraint** reserves a fraction of the batch for predicted classes according to labeled counts and candidate availability. The remaining slots follow the global priority ranking.
+3. **Spatial suppression** discourages nearby queries within each class list and within the residual global list. If a pass leaves slots open, the highest-ranked remaining candidates fill them without the distance test.
+
+These operations change batch membership while preserving the Stage 1 score. The [active-learning loop](run_active.py) adds the queried labels to the training set and removes those coordinates from the pool.
 
 ---
 
 <a id="results"></a>
+
 ## 📊 Results
 
-### Classification accuracy
+The following results come from the [paper](https://doi.org/10.1109/JMASS.2026.3759377). The released runner implements CMIS, Random and Entropy under a cumulative protocol. [Synthetic CPU tests](TEST_RESULTS.txt) cover the workflow. Reproduction on the benchmark scenes remains unverified. See [protocol details](PROTOCOL.md).
 
-CMIS leads on all three Augsburg metrics. On Berlin, it gains 3.30 OA points over Random while AA falls by 3.86 points.
+### Fixed-budget comparison
 
-These values come from the paper. The portable cumulative runner supports CMIS, Random and Entropy. It passed [synthetic CPU tests](TEST_RESULTS.txt). Real-data reproduction remains unverified. See [protocol differences](PROTOCOL.md).
+Table V compares seven acquisition strategies after 600 additional labels. CMIS leads all three metrics on Augsburg. On Berlin, CMIS gains 3.30 OA points over Random while AA falls by 3.86 points. **Bold** marks the best result and <ins>underlining</ins> marks the second best in each column.
 
-### Ablation study
-
-Table VII reports the effect of removing individual components on Augsburg. Removing cross-modal disagreement lowers OA by 2.86 percentage points. Removing spatial suppression increases AA while reducing OA.
-
-| Variant | OA (%) | AA (%) | κ × 100 |
-|:---|---:|---:|---:|
-| Full CMIS | **95.62** | 79.20 | **93.70** |
-| Without uncertainty | 93.52 | 75.12 | 90.70 |
-| Without cross-modal disagreement | 92.76 | 77.39 | 89.71 |
-| Without spatial structure | 92.11 | 70.01 | 88.73 |
-| Without class-aware reweighting | 92.91 | 74.42 | 89.77 |
-| Without reweighting and quota constraint | 91.39 | 67.05 | 87.54 |
-| Without spatial suppression | 94.28 | **82.36** | 91.85 |
-
-### Comparison with representative methods
-
-Table V compares seven strategies after 600 additional labels. **Bold** marks the best result and <ins>underlining</ins> marks the second best in each column.
-
+<div align="center">
 <table align="center">
 <thead>
-<tr><th rowspan="2">Method</th><th colspan="3">Augsburg</th><th colspan="3">Berlin</th></tr>
-<tr><th>OA (%)</th><th>AA (%)</th><th>κ × 100</th><th>OA (%)</th><th>AA (%)</th><th>κ × 100</th></tr>
+<tr><th align="center" rowspan="2">Method</th><th align="center" colspan="3">Augsburg</th><th align="center" colspan="3">Berlin</th></tr>
+<tr><th align="center">OA (%)</th><th align="center">AA (%)</th><th align="center">κ × 100</th><th align="center">OA (%)</th><th align="center">AA (%)</th><th align="center">κ × 100</th></tr>
 </thead>
 <tbody>
 <tr><td align="center">Random</td><td align="center">93.33</td><td align="center">74.14</td><td align="center">90.50</td><td align="center">79.01</td><td align="center">67.37</td><td align="center">67.41</td></tr>
@@ -94,6 +97,36 @@ Table V compares seven strategies after 600 additional labels. **Bold** marks th
 <tr><td align="center"><strong>CMIS</strong></td><td align="center"><strong>95.62</strong></td><td align="center"><strong>79.20</strong></td><td align="center"><strong>93.70</strong></td><td align="center">82.31</td><td align="center">63.51</td><td align="center">71.08</td></tr>
 </tbody>
 </table>
+</div>
+
+### Cumulative label efficiency
+
+Table VI tracks three seeds with 100 new labels per round and retraining from scratch at each budget. On Berlin, the mean area under the OA learning curve (OA-AULC) rises from 70.30 ± 2.02 for Random to 73.42 ± 2.97 for CMIS. On Augsburg, OA-AULC is similar (92.83 ± 0.69 vs. 92.28 ± 0.57), while CMIS improves final-budget AA by 7.40 points. The ± values denote standard deviations across seeds.
+
+### Ablation study
+
+Table VII reports Augsburg results. Removing cross-modal disagreement reduces OA by 2.86 points. Removing spatial suppression raises AA while reducing OA. **Bold** marks the highest value in each column.
+
+<div align="center">
+<table align="center">
+<thead>
+<tr><th align="center">Variant</th><th align="center">OA (%)</th><th align="center">AA (%)</th><th align="center">κ × 100</th></tr>
+</thead>
+<tbody>
+<tr><td align="center">Full CMIS</td><td align="center"><strong>95.62</strong></td><td align="center">79.20</td><td align="center"><strong>93.70</strong></td></tr>
+<tr><td align="center">Without uncertainty</td><td align="center">93.52</td><td align="center">75.12</td><td align="center">90.70</td></tr>
+<tr><td align="center">Without cross-modal disagreement</td><td align="center">92.76</td><td align="center">77.39</td><td align="center">89.71</td></tr>
+<tr><td align="center">Without spatial structural evidence</td><td align="center">92.11</td><td align="center">70.01</td><td align="center">88.73</td></tr>
+<tr><td align="center">Without class-aware reweighting</td><td align="center">92.91</td><td align="center">74.42</td><td align="center">89.77</td></tr>
+<tr><td align="center">Without class-aware reweighting and quota constraint</td><td align="center">91.39</td><td align="center">67.05</td><td align="center">87.54</td></tr>
+<tr><td align="center">Without spatial suppression</td><td align="center">94.28</td><td align="center"><strong>82.36</strong></td><td align="center">91.85</td></tr>
+</tbody>
+</table>
+</div>
+
+### When is disagreement useful?
+
+In the Augsburg analysis (Table VIII), Modality-QBC draws 52.33% of its queries from the top 30% of pixels by disagreement, yet its OA is 0.17 points below Random. CMIS draws 44.67% from that group and gains 2.29 OA points over Random. A higher concentration of high-disagreement queries alone does not guarantee a more useful batch.
 
 ### Qualitative results
 
@@ -125,6 +158,7 @@ CMIS-AL/
 ---
 
 <a id="installation"></a>
+
 ## ⚙️ Installation
 
 Use Python 3.10+ in a dedicated environment:
@@ -191,12 +225,21 @@ Ground-truth pool labels simulate annotation only after query selection.
 
 ### Key settings
 
-| Dataset | α | β | Additional labels | Queries per round |
-|---|---:|---:|---:|---:|
-| Augsburg | 0.20 | 0.05 | 600 | 100 |
-| Berlin | 0.30 | 0.00 | 600 | 100 |
+The [reference runner](run_active.py) uses the following cumulative defaults. The quota ratio η controls the reserved fraction of each batch. On Berlin, β = 0 disables spatial evidence in Stage 1. Spatial suppression remains active in Stage 2.
 
-The default runner holds out 15% of initial labels per class for validation and retrains from scratch at each budget. Use `--method random` or `--method entropy` for baselines.
+<div align="center">
+<table align="center">
+<thead>
+<tr><th align="center">Dataset</th><th align="center">α</th><th align="center">β</th><th align="center">Quota ratio η</th><th align="center">Additional labels</th><th align="center">Queries per round</th></tr>
+</thead>
+<tbody>
+<tr><td align="center">Augsburg</td><td align="center">0.20</td><td align="center">0.05</td><td align="center">0.20</td><td align="center">600</td><td align="center">100</td></tr>
+<tr><td align="center">Berlin</td><td align="center">0.30</td><td align="center">0.00</td><td align="center">0.35</td><td align="center">600</td><td align="center">100</td></tr>
+</tbody>
+</table>
+</div>
+
+The runner reserves approximately 15% of each class’s initial labels for validation and retrains from scratch at each budget. It selects checkpoints by validation OA without a spatial buffer. Use `--method random` or `--method entropy` for baselines.
 
 ---
 

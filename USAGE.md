@@ -4,11 +4,13 @@ Code repository for **Cross-Modal Evidence-Driven Active Learning for
 Label-Efficient HSI–SAR Land-Cover Classification** (IEEE JMASS).
 Paper DOI: https://doi.org/10.1109/JMASS.2026.3759377
 
-**Release candidate for IEEE JMASS.**
-This package isolates the first contribution (SGFF + CMIS). It contains no
-second-contribution/SSL code, datasets, private credentials, checkpoints or paper PDFs.
-It is not a verified reproduction of every published table. See [PROTOCOL.md](PROTOCOL.md).
-See [README](README.md) and `VALIDATION.json` for usage and verification scope.
+The three blocks in Fig. 1 map to the following implementation.
+
+1. **SGFF evidence learning** — `SARGuidedFusionCNN` in [model.py](model.py) fuses paired patches and supplies auxiliary predictions for training.
+2. **CMIS Stage 1** — `active_scores` in [cmis_al.py](cmis_al.py) computes entropy and disagreement from the fused head under full and masked inputs. [run_active.py](run_active.py) adds the weighted structural evidence from `compute_structure_map`.
+3. **CMIS Stage 2** — `select_active_batch_quota` in [cmis_al.py](cmis_al.py) applies class-aware reweighting, a separate quota constraint and spatial suppression with ranked fallback.
+
+The release excludes datasets and pretrained checkpoints. See [README](README.md) for the paper results, [PROTOCOL.md](PROTOCOL.md) for evaluation differences and [VALIDATION.json](VALIDATION.json) for test coverage.
 
 ## Included
 
