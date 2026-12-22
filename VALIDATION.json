@@ -1,0 +1,41 @@
+{
+  "syntax": "PASS",
+  "private_path_and_credential_pattern_scan": "PASS",
+  "source_AST_equivalence": "PASS (build script)",
+  "runtime_tests": "PASS: synthetic CPU unit and end-to-end tests",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows",
+    "torch": "2.5.1",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "scikit-learn": "1.5.2"
+  },
+  "real_dataset_reproduction": "NOT RUN",
+  "license_clearance": "MIT supplied; author/institution approval required before public upload",
+  "paper_protocol_alignment": "PENDING historical artifacts audit",
+  "files_sha256": {
+    ".gitignore": "ae209dd51961da524cea343842e680c80b2ab8fd04fa3e2e763dc1ef3e10a489",
+    "README.md": "628d53b5e56d84dd6920e30bd3e8e10b42ce3615149ff08a4f876f2092b28ba1",
+    "Figure/CMIS-AL.png": "8fcd9c4314d4f253fdae779edca9558e15319c35462a9b210223a370b9e01947",
+    "USAGE.md": "175f78a03d5476ebeb68d94912132f2d2078205c1ed499687f73baf2d8fefb01",
+    "Figure/Augsburg.png": "54c8ce7807643fcb1ed326b62fe557732704cb7fe5568877364789cfb1b3d66f",
+    "PROTOCOL.md": "1c95d33cb830dbe3dc5b871318d004d083430d515e8bd82e7d8a8016e99ecc13",
+    "requirements.txt": "51a9667880d666ce11627a067281f27e87de44572550353c0e9727603d9087bc",
+    "CITATION.cff": "f706113f65377f38c0bf2bfffb59b12ba93a2c14e448ad792a79e7d6fadbb6e1",
+    "LICENSE": "b51acbcc0eea5fb2c0ae65285545693a5536085cc7341a5ed422206e1823ae71",
+    "pyproject.toml": "0b8bc96bcbbabf19ccb6193600cf7d0c77dc0c521fd0bc1c02a77f9a3ea2333f",
+    ".github/workflows/tests.yml": "9a7271f3689b1dc56850717680ce316f9498a0890bb7b59bd5e7ebc3a98938ec",
+    "provenance.json": "122cca7ef0bc26609749a6c943e9319cfc9f257cb17f3e53271902aeed71aaef",
+    "model.py": "9eb8d0ea625234a32e21b996963956802f6ca198863b14daffd19c87e676ac86",
+    "cmis_al.py": "6be2d371dbff649a9a1f0dc937c9c5e0584399bc86d54b4403688b861adf89a7",
+    "data.py": "297f7a10626b8ff76501e64fcad707f8c083326c299f4bdc8bc257424bd2c3fd",
+    "run_active.py": "508460f4ce62cf203a96d0dfa00ca9540a4ada032d1499a1c596bc5a1d78c9f2",
+    "run_suite.py": "a4043b388b19bfe67611339c22fb004fdd043d15d0fb70015f5d40d71897b085",
+    "make_demo_data.py": "c1cad96d3f83f1b3bfd672c07fb06dc8ae55ace40cfaf24c7a5229d3c8281a72",
+    "predict_scene.py": "0c482f70d8bc09b5a79d55340d5228c1a02ca69a2cabe21e694622e52ec887ef",
+    "evaluate_checkpoint.py": "c9f741497e39fd6ea6fb19a31a9c285411b2d2fe8032f9964b850ab169f0a0ca",
+    "tests/test_core.py": "91ae97b5b4975b17f263711b07c788794029b254a3a7dc848d2ed048440fe3cc",
+    "tests/test_workflow.py": "4590b53b302ec71be4da670a5d7fa23603ccf2e75d47ea344d9d3d682a762cc6"
+  }
+}

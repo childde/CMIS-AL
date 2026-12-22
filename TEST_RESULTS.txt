@@ -1,0 +1,14 @@
+test_acquisition_ignores_pool_targets (test_core.CoreTests.test_acquisition_ignores_pool_targets) ... ok
+test_budget_edges (test_core.CoreTests.test_budget_edges) ... ok
+test_model_train_score_select (test_core.CoreTests.test_model_train_score_select) ... ok
+test_split (test_core.CoreTests.test_split) ... ok
+test_structure_constant (test_core.CoreTests.test_structure_constant) ... ok
+test_final_epoch_and_partial_batch_budget (test_workflow.WorkflowTests.test_final_epoch_and_partial_batch_budget) ... ok
+test_invalid_data_rejected (test_workflow.WorkflowTests.test_invalid_data_rejected) ... ok
+test_suite (test_workflow.WorkflowTests.test_suite) ... ok
+test_training_evaluation_and_nesting (test_workflow.WorkflowTests.test_training_evaluation_and_nesting) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 87.339s
+
+OK

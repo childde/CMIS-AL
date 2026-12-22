@@ -1,0 +1,37 @@
+{
+  "status": "staging; not a verified paper reproduction",
+  "sources": [
+    {
+      "source": "HSI_SAR_CMIS_TRANSFER_backup_20260911.tar.gz:HSI_SAR_CMIS_TRANSFER/cmis_al.py",
+      "sha256": "be611a29846f855157212a2e70cf332372c5d09e7bf410a6d2d240bb9d59b6ea",
+      "target": "cmis_al.py",
+      "nodes": [
+        "minmax_normalize_map",
+        "compute_structure_map",
+        "make_active_learning_split",
+        "_forward_logits",
+        "active_scores",
+        "class_balance_weights",
+        "spatial_greedy_select",
+        "quota_spatial_select",
+        "select_active_batch_quota"
+      ]
+    },
+    {
+      "source": "revision_experiments/run_transfer_cmis_reviewbase.py",
+      "sha256": "f5d200c46213d2c5722a85ee90860a34b7696c969c0a9ca34b31ce43e99bf272",
+      "target": "model.py",
+      "nodes": [
+        "set_seed",
+        "first_mat_value",
+        "normalize_cube",
+        "PatchDataset",
+        "SARGuidedFusionCNN",
+        "logits_only",
+        "train_epoch",
+        "evaluate"
+      ]
+    }
+  ],
+  "transformation": "Exact AST-selected function/class source slices; new minimal imports. Other models, stochastic group selectors, and private run orchestration excluded."
+}

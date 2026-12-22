@@ -1,0 +1,5 @@
+# Tested CPU environment, Python 3.12.14
+torch==2.5.1
+numpy==1.26.4
+scipy==1.14.1
+scikit-learn==1.5.2

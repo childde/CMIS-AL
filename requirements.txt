@@ -1,0 +1,6 @@
+# Install a platform-appropriate PyTorch build separately if CUDA is required.
+# These are dependency ranges, NOT a lockfile of the historical experiment environment.
+numpy>=1.24,<3
+scipy>=1.10,<2
+scikit-learn>=1.2,<2
+torch>=2.0,<3

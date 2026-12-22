@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cmis-al"
+version = "0.1.0"
+description = "SGFF and cross-modal evidence-driven active learning for HSI-SAR classification"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["numpy>=1.24,<3", "scipy>=1.10,<2", "scikit-learn>=1.2,<2", "torch>=2.0,<3"]
+
+[project.scripts]
+cmis-train = "run_active:main"
+cmis-evaluate = "evaluate_checkpoint:main"
+cmis-demo-data = "make_demo_data:main"
+cmis-suite = "run_suite:main"
+cmis-predict = "predict_scene:main"
+
+[tool.setuptools]
+py-modules = ["cmis_al", "model", "data", "run_active", "evaluate_checkpoint", "make_demo_data", "run_suite", "predict_scene"]

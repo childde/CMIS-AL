@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the associated paper when discussing CMIS-AL."
+title: "Cross-Modal Evidence-Driven Active Learning for Label-Efficient HSI–SAR Land-Cover Classification"
+type: article
+authors:
+  - family-names: Weng
+    given-names: Qian
+  - family-names: Lin
+    given-names: Yi
+  - family-names: Jian
+    given-names: Cairen
+  - family-names: Deng
+    given-names: Liming
+  - family-names: Lin
+    given-names: Jiawen
+doi: 10.1109/JMASS.2026.3759377
