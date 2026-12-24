@@ -1,4 +1,6 @@
-# Protocol boundaries and release blockers
+# Protocol history
+
+For fixed-budget runs and buffered replay use [the paper drivers](REPRODUCE.md). The original portable runner below refers only to run_active.py.
 
 ## Model and acquisition
 

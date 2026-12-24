@@ -14,6 +14,8 @@ The release excludes datasets and pretrained checkpoints. See [README](README.md
 
 ## Included
 
+For fixed-budget comparisons, cumulative replay and diagnostics, see [REPRODUCE.md](REPRODUCE.md). The commands below cover the portable demo.
+
 - `model.py`: original SGFF backbone, patch loader, training and evaluation helpers.
 - `cmis_al.py`: original modality-masked disagreement, spatial evidence, class-aware
   reweighting, separate quota constraint and spatial selection/fallback functions.

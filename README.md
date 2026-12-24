@@ -75,11 +75,11 @@ These operations change batch membership while preserving the Stage 1 score. The
 
 ## 📊 Results
 
-The following results come from the [paper](https://doi.org/10.1109/JMASS.2026.3759377). The released runner implements CMIS, Random and Entropy under a cumulative protocol. [Synthetic CPU tests](TEST_RESULTS.txt) cover the workflow. Reproduction on the benchmark scenes remains unverified. See [protocol details](PROTOCOL.md).
+The following results come from the [paper](https://doi.org/10.1109/JMASS.2026.3759377). See the [experiment guide](REPRODUCE.md) for all seven acquisition strategies, offline replay, ablations and timing. Historical trajectory records passed the coordinate audit. Fresh CPU training produced different scores.
 
 ### Fixed-budget comparison
 
-Table V compares seven acquisition strategies after 600 additional labels. CMIS leads all three metrics on Augsburg. On Berlin, CMIS gains 3.30 OA points over Random while AA falls by 3.86 points. **Bold** marks the best result and <ins>underlining</ins> marks the second best in each column.
+Table V reports seven strategies with a total query budget of 600. The historical Berlin CMIS checkpoint at epoch 60 had used 400 additional labels. Its reported score cannot establish a matched 600-label training comparison. See the [checkpoint audit](REPRODUCE.md#evidence-and-limits). **Bold** and <ins>underlining</ins> mark the two highest reported values in each column.
 
 <div align="center">
 <table align="center">
@@ -142,6 +142,14 @@ In the Augsburg analysis (Table VIII), Modality-QBC draws 52.33% of its queries 
 
 ```text
 CMIS-AL/
+├── REPRODUCE.md              # Table-specific commands and limitations
+├── experiments.py            # Multi-run paper suites
+├── paper.py                  # Fixed budget, generation and buffered replay
+├── audit_curves.py           # Coordinate checks and OA-AULC
+├── analyze.py                # Table summaries
+├── check_weights.py          # Evaluate archived SGFF checkpoints
+├── benchmark.py              # Matched acquisition timing
+├── figure2.py                # Seven-panel Augsburg visualization
 ├── Figure/                   # Paper figures
 ├── model.py                  # SGFF backbone
 ├── cmis_al.py                # Evidence scoring and batch construction
@@ -223,7 +231,7 @@ budget, confusion matrices, configuration and OA/AA/Kappa x100. Output directori
 must be empty to prevent overwriting prior runs. CPU is the default device.
 Ground-truth pool labels simulate annotation only after query selection.
 
-### Key settings
+### Key settings for the portable demo
 
 The [reference runner](run_active.py) uses the following cumulative defaults. The quota ratio η controls the reserved fraction of each batch. On Berlin, β = 0 disables spatial evidence in Stage 1. Spatial suppression remains active in Stage 2.
 

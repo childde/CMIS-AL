@@ -2,7 +2,7 @@
   "syntax": "PASS",
   "private_path_and_credential_pattern_scan": "PASS",
   "source_AST_equivalence": "PASS (build script)",
-  "runtime_tests": "PASS: synthetic CPU unit and end-to-end tests",
+  "runtime_tests": "11 CPU tests passed; paper tests rerun after final loop cleanup",
   "environment": {
     "python": "3.12.14",
     "platform": "Windows",
@@ -11,16 +11,16 @@
     "scipy": "1.14.1",
     "scikit-learn": "1.5.2"
   },
-  "real_dataset_reproduction": "NOT RUN",
+  "real_dataset_reproduction": "Partial: both scenes audited, archived metrics aggregated, CPU retraining differed",
   "license_clearance": "MIT supplied; author/institution approval required before public upload",
-  "paper_protocol_alignment": "PENDING historical artifacts audit",
+  "paper_protocol_alignment": "See REPRODUCE.md",
   "files_sha256": {
     ".gitignore": "ae209dd51961da524cea343842e680c80b2ab8fd04fa3e2e763dc1ef3e10a489",
-    "README.md": "2e0655d011336dcb29a1d7c9fba23ee97aff928e3458c6d0e379704a8adfcac5",
+    "README.md": "20b3f6099328536605239172d15b2b478fb4006da27280e1d4ce71260ce82270",
     "Figure/CMIS-AL.png": "8fcd9c4314d4f253fdae779edca9558e15319c35462a9b210223a370b9e01947",
-    "USAGE.md": "120af1704e7653032b24a2c13b371f4f2f86cafdf5b0eeb37f7267e40c578959",
+    "USAGE.md": "8fbfb7d71f1f3a7c34012a116bc1870e027e64a74f8ad74fd4214307f8c84598",
     "Figure/Augsburg.png": "54c8ce7807643fcb1ed326b62fe557732704cb7fe5568877364789cfb1b3d66f",
-    "PROTOCOL.md": "1c95d33cb830dbe3dc5b871318d004d083430d515e8bd82e7d8a8016e99ecc13",
+    "PROTOCOL.md": "e33e8315391b951c1c2d1c77bedc6d9c725a1877ccfb6fe48b184ddd7ce1fbed",
     "requirements.txt": "51a9667880d666ce11627a067281f27e87de44572550353c0e9727603d9087bc",
     "CITATION.cff": "f706113f65377f38c0bf2bfffb59b12ba93a2c14e448ad792a79e7d6fadbb6e1",
     "LICENSE": "b51acbcc0eea5fb2c0ae65285545693a5536085cc7341a5ed422206e1823ae71",
@@ -36,6 +36,16 @@
     "predict_scene.py": "0c482f70d8bc09b5a79d55340d5228c1a02ca69a2cabe21e694622e52ec887ef",
     "evaluate_checkpoint.py": "c9f741497e39fd6ea6fb19a31a9c285411b2d2fe8032f9964b850ab169f0a0ca",
     "tests/test_core.py": "91ae97b5b4975b17f263711b07c788794029b254a3a7dc848d2ed048440fe3cc",
-    "tests/test_workflow.py": "4590b53b302ec71be4da670a5d7fa23603ccf2e75d47ea344d9d3d682a762cc6"
+    "tests/test_workflow.py": "4590b53b302ec71be4da670a5d7fa23603ccf2e75d47ea344d9d3d682a762cc6",
+    "REPRODUCE.md": "3e691e7104604ded7b56d426023c2f1ca5bea446a11d04f08fd70eb32394b3ac",
+    "analyze.py": "1a40011934194912e6c6806ec520c963aaf3c2228ae5b6b3223ba085ee43e47e",
+    "audit_curves.py": "6b92481c5dd2c037710eff7fcd272dd6aadfd8b77c656bcf7b8a47f1572c3277",
+    "benchmark.py": "f12bc6b4859eec9b6c622d3068cba4e184de1495d47ff232e23f861f87759389",
+    "check_weights.py": "ae1b2b2324949080b590e41368c72f70f231d27091a3f5429e936f54e1a0faec",
+    "experiments.py": "db44cdc37f4f9b4a1bdc292d20e39a6ec0d6e710b55ae3285c8ffb6d781023ac",
+    "figure2.py": "2123f6b86f2de4f58c2a962e991d67501001beed9431eb3e73644d1e44e38104",
+    "paper.py": "be8aaef7a62dbfa1fd78efaf43b075261c5a1ca8ff75c0329e43be125fb19d6d",
+    "paper_helpers.py": "66511f6ac315ddcdad03e1fdb926f3000d01f92e8050f6ea2cf5c52947b7ba3a",
+    "tests/test_paper.py": "a3f63fd5708edb6ce82c006973e58007aa55cfdc23214ebb915e067c655c347f"
   }
 }
