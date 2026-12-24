@@ -75,6 +75,8 @@ These operations change batch membership while preserving the Stage 1 score. The
 
 ## 📊 Results
 
+**Reproduction update.** On an NVIDIA A40, seed-zero CMIS retraining matched the archived OA, AA and κ × 100 at all ten evaluation points to two decimals. See [GPU commands and checkpoint details](REPRODUCE.md#a40-verification). The Berlin run reached 82.31% OA at 400 additional training labels and finished at 77.18% with 600.
+
 The following results come from the [paper](https://doi.org/10.1109/JMASS.2026.3759377). See the [experiment guide](REPRODUCE.md) for all seven acquisition strategies, offline replay, ablations and timing. Historical trajectory records passed the coordinate audit. Fresh CPU training produced different scores.
 
 ### Fixed-budget comparison

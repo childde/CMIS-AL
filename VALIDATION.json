@@ -11,12 +11,12 @@
     "scipy": "1.14.1",
     "scikit-learn": "1.5.2"
   },
-  "real_dataset_reproduction": "Partial: both scenes audited, archived metrics aggregated, CPU retraining differed",
+  "real_dataset_reproduction": "A40 fixed CMIS seed 0: 10/10 log checkpoints match, 2/2 reference confusion matrices identical. CPU differs. See REPRODUCE.md.",
   "license_clearance": "MIT supplied; author/institution approval required before public upload",
   "paper_protocol_alignment": "See REPRODUCE.md",
   "files_sha256": {
     ".gitignore": "ae209dd51961da524cea343842e680c80b2ab8fd04fa3e2e763dc1ef3e10a489",
-    "README.md": "20b3f6099328536605239172d15b2b478fb4006da27280e1d4ce71260ce82270",
+    "README.md": "eee03e5ba33b28d7c88b49da1c8c9168954543f892ccd816a7ee47bc01638221",
     "Figure/CMIS-AL.png": "8fcd9c4314d4f253fdae779edca9558e15319c35462a9b210223a370b9e01947",
     "USAGE.md": "8fbfb7d71f1f3a7c34012a116bc1870e027e64a74f8ad74fd4214307f8c84598",
     "Figure/Augsburg.png": "54c8ce7807643fcb1ed326b62fe557732704cb7fe5568877364789cfb1b3d66f",
@@ -37,7 +37,7 @@
     "evaluate_checkpoint.py": "c9f741497e39fd6ea6fb19a31a9c285411b2d2fe8032f9964b850ab169f0a0ca",
     "tests/test_core.py": "91ae97b5b4975b17f263711b07c788794029b254a3a7dc848d2ed048440fe3cc",
     "tests/test_workflow.py": "4590b53b302ec71be4da670a5d7fa23603ccf2e75d47ea344d9d3d682a762cc6",
-    "REPRODUCE.md": "3e691e7104604ded7b56d426023c2f1ca5bea446a11d04f08fd70eb32394b3ac",
+    "REPRODUCE.md": "bc6ae31c90315f5239acc62d72d0586dda3e32fb7f77ae3fa728401c07e2317b",
     "analyze.py": "1a40011934194912e6c6806ec520c963aaf3c2228ae5b6b3223ba085ee43e47e",
     "audit_curves.py": "6b92481c5dd2c037710eff7fcd272dd6aadfd8b77c656bcf7b8a47f1572c3277",
     "benchmark.py": "f12bc6b4859eec9b6c622d3068cba4e184de1495d47ff232e23f861f87759389",
@@ -46,6 +46,8 @@
     "figure2.py": "2123f6b86f2de4f58c2a962e991d67501001beed9431eb3e73644d1e44e38104",
     "paper.py": "be8aaef7a62dbfa1fd78efaf43b075261c5a1ca8ff75c0329e43be125fb19d6d",
     "paper_helpers.py": "66511f6ac315ddcdad03e1fdb926f3000d01f92e8050f6ea2cf5c52947b7ba3a",
-    "tests/test_paper.py": "a3f63fd5708edb6ce82c006973e58007aa55cfdc23214ebb915e067c655c347f"
+    "tests/test_paper.py": "a3f63fd5708edb6ce82c006973e58007aa55cfdc23214ebb915e067c655c347f",
+    "requirements-a40.txt": "898b2742117338c56e4861d7ed0a713ba7146ebfb30c2858b5d7a4228a22d97d",
+    "verify_fixed.py": "908773e5fa300f5e0c1ac103d065110ad0f133d4d84530a30966d9243ec912c1"
   }
 }

@@ -4,9 +4,34 @@ Run from the repository root after following [installation and data preparation]
 Use fresh output directories. Omit `--device cuda` for CPU. Run `python -m pip install "matplotlib==3.9.4"` for Fig. 2 in an environment with the tested NumPy version.
 Raw benchmark images, archived query files, experiment logs and weights are excluded.
 
+## A40 verification
+
+The fixed CMIS runs below were retrained from scratch on one NVIDIA A40 with Python 3.10.13, PyTorch 2.1.0 and CUDA 11.8. Use a fresh Linux environment with the four MAT files per scene described in README. The version pins describe the core packages observed on the server. A fresh installation has not been independently tested.
+
+```bash
+python -m pip install torch==2.1.0 --index-url https://download.pytorch.org/whl/cu118
+python -m pip install -r requirements-a40.txt
+python paper.py fixed --dataset Augsburg --device cuda --seed 0 --output results/aug
+python paper.py fixed --dataset Berlin --device cuda --seed 0 --output results/ber
+python verify_fixed.py results/aug results/ber
+```
+
+The verifier compares epoch, actual training budget and three metrics with the archived logs at epochs 20, 40, 60, 80 and 100. We also compared the Augsburg epoch 100 and Berlin epoch 60 confusion CSVs byte for byte against the archived matrices. Both matched.
+
+<div align="center">
+<table align="center">
+<tr><th>Scene</th><th>Epoch</th><th>Added training labels</th><th>OA (%)</th><th>AA (%)</th><th>κ × 100</th></tr>
+<tr><td align="center">Augsburg</td><td align="center">100</td><td align="center">600</td><td align="center">95.62</td><td align="center">79.20</td><td align="center">93.70</td></tr>
+<tr><td align="center">Berlin</td><td align="center">60</td><td align="center">400</td><td align="center">82.31</td><td align="center">63.51</td><td align="center">71.08</td></tr>
+<tr><td align="center">Berlin</td><td align="center">100</td><td align="center">600</td><td align="center">77.18</td><td align="center">68.22</td><td align="center">65.72</td></tr>
+</table>
+</div>
+
+For Berlin, inspect the epoch 60 row in metrics.csv and epoch_60_cm.csv. The cycle-end model_400.pt is saved at epoch 75. The earlier metric is a retrospective observation and should not be used to select a deployment model.
+
 ## Evidence and limits
 
-The historical review scripts used different training paths. The drivers below reconstruct these paths with the original SGFF and selector functions. Exact retraining remains unresolved. The paper tables in README are transcriptions.
+The historical review scripts used different training paths. The drivers below reconstruct these paths with the original SGFF and selector functions. Verification covers the two seed-zero fixed CMIS runs above. The paper tables in README are transcriptions.
 
 - **Tables I–III.** The official training map supplies initial labels. A stratified 30% of the official test map supplies the acquisition pool. The remainder is held out. Inspect `split.npz` and per-epoch confusion matrices. The full set of third-party classifiers is unavailable here.
 - **Table IV.** The control suite implements an SGFF fixed random-subset comparison with buffered validation. It does not reproduce every historical classifier or claim the exact archived Table IV split.
@@ -58,4 +83,4 @@ The grid has eight pairs per scene and three seeds. Table VIII uses one shared m
 
 ## Verification scope
 
-The authors' local records allowed an offline audit of 84 budget points. All coordinate hashes and training/validation counts matched. Recomputed mean OA-AULC matched Table VI at two decimals. Seed-zero CPU retraining did not reproduce the reported accuracies. The archived weights tested on CPU also differed from their recorded confusion matrices. Full third-party classifier replication, historical GPU execution and the complete grid and multi-seed training runs remain unverified. See [protocol history](PROTOCOL.md).
+The offline audit covered 84 budget points. All coordinate hashes and training/validation counts matched. Recomputed mean OA-AULC matched Table VI at two decimals. CPU training diverged before the first query. Third-party classifiers, the complete grid and multi-seed retraining remain unverified. See [protocol history](PROTOCOL.md).
